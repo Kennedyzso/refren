@@ -1,0 +1,360 @@
+MAGYAR ZENEI PARTIJATEK – FELADATKARTYA-ADATBAZIS
+Verzio: 1.0
+Nyelv: magyar
+Cel: A fajl egy kodolo agentnek atadhato specifikacio es kartyaadatbazis egy magyar dalokra epulo, gyorsasagi asszociacios partijatekhoz.
+Megjegyzes: Saját készítésű, inspirációs alapú játék; nem a hivatalos Metronóm kártyák másolata.
+
+============================================================
+1. JATEKROVID LEIRASA
+============================================================
+
+A játékosok feladatkártyákat húznak. A kártyán szereplő feltételnek megfelelő magyar dalt kell gyorsan találniuk, majd énekelniük vagy dúdolniuk kell belőle egy felismerhető részletet. A játék a gyorsaságra, zenei emlékezetre és társasági hangulatra épül.
+
+Alapértelmezett játékszabályok:
+- Játékosok: 3–10 fő.
+- A játékosnak 5 másodpercen belül el kell kezdenie a választ.
+- A válaszhoz egy felismerhető dalrészletet kell elénekelni vagy dúdolni.
+- Egy adott körben ugyanaz a dal nem használható fel újra.
+- A többiek vitathatják, hogy a dal megfelel-e a feladatnak; gyors szavazással döntsetek.
+- Ha a játékos nem válaszol időben, a többiek rabolhatnak: aki először ad helyes választ és elénekli a részletet, megkapja a pontot.
+
+Javasolt pontozás:
+- Könnyű kártya: 1 pont, 5 másodperc.
+- Közepes kártya: 2 pont, 5 másodperc.
+- Nehéz kártya: 3 pont, 3 másodperc.
+- A speciális kártyák pontértéke konfigurálható; alapértelmezésként 2 pont.
+
+Javasolt kategóriák:
+- SZÓKERESŐ
+- SZERELEM_KAPCSOLATOK
+- BULI
+- NEVEK_SZEREPLŐK
+- FÖLDRAJZ_UTAZÁS
+- KORSZAK_STÍLUS
+- ÉRZELMEK_HANGULATOK
+- TERMÉSZET_ÉVSZAKOK
+- EXTRA_NEHÉZ
+- SPECIÁLIS
+
+Implementációs javaslat:
+- Minden kártyának legyen egyedi ID-je, kategóriája, feladata, nehézségi szintje, ajánlott időkerete és pontértéke.
+- A szókereső kártyáknál a feladat szövege tartalmazza a keresendő szót.
+- A speciális kártyák feladatszövege tartalmazza a teljes végrehajtási instrukciót.
+- A kártyák szövegeit változtatás nélkül jelenítsd meg a játékban.
+- A kártyák sorrendje legyen véletlenszerűsíthető.
+- A kategóriák külön-külön is szűrhetők legyenek.
+- A játék ne követeljen internetkapcsolatot vagy dalszöveg-adatbázist.
+
+============================================================
+2. KÁRTYÁK
+============================================================
+
+Formátum:
+ID | KATEGÓRIA | NEHÉZSÉG | PONT | IDŐ_MP | FELADAT
+
+------------------------------
+SZÓKERESŐ – 50 kártya
+Nehézség: könnyű | Pont: 1 | Idő: 5 mp
+Szabály: Énekelj vagy dúdolj egy magyar dalt, amelynek a szövegében elhangzik a megadott szó. A megfelelő dalszövegrészletet is elő kell adnod. A szó ragozott alakja elfogadható.
+------------------------------
+
+001 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „szerelem” szó!
+002 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „éjszaka” szó!
+003 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „hajnal” szó!
+004 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „nap” szó!
+005 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „hold” szó!
+006 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „csillag” szó!
+007 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „ég” szó!
+008 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „tenger” szó!
+009 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „eső” szó!
+010 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „szél” szó!
+011 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „tűz” szó!
+012 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „víz” szó!
+013 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „virág” szó!
+014 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „rózsa” szó!
+015 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „kék” szó!
+016 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „piros” szó!
+017 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „fekete” szó!
+018 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „fehér” szó!
+019 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „arany” szó!
+020 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „szívem” szó!
+021 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „lány” szó!
+022 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „fiú” szó!
+023 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „szem” szó!
+024 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „kéz” szó!
+025 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „ölelés” szó!
+026 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „szív” szó!
+027 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „könny” szó!
+028 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „mosoly” szó!
+029 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „csók” szó!
+030 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „ajak” szó!
+031 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „álom” szó!
+032 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „boldogság” szó!
+033 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „fáj” szó!
+034 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „magány” szó!
+035 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „remény” szó!
+036 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „szabadság” szó!
+037 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „világ” szó!
+038 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „élet” szó!
+039 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „halál” szó!
+040 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „idő” szó!
+041 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „pénz” szó!
+042 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „barát” szó!
+043 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „anya” szó!
+044 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „mama” szó!
+045 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „apa” szó!
+046 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „fiú” szó!
+047 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik az „utca” szó!
+048 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „város” szó!
+049 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „nyár” szó!
+050 | SZÓKERESŐ | KÖNNYŰ | 1 | 5 | Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „tánc” szó!
+
+------------------------------
+SZERELEM, SZAKÍTÁS ÉS KAPCSOLATOK – 20 kártya
+Nehézség: közepes | Pont: 2 | Idő: 5 mp
+------------------------------
+
+051 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki szerelmet vall!
+052 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt arról, hogy valaki hiányzik!
+053 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt egy fájdalmas szakításról!
+054 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt arról, hogy valaki vissza akarja kapni a volt párját!
+055 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt a titkos szerelemről!
+056 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt a viszonzatlan szerelemről!
+057 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt arról, hogy valaki féltékeny!
+058 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben megcsalásról van szó!
+059 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki bocsánatot kér!
+060 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt arról, hogy két ember örökre együtt marad!
+061 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki nem tudja elfelejteni a másikat!
+062 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt az első szerelemről!
+063 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt egy nyári románcról!
+064 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki várja a szerelmét!
+065 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt arról, hogy valaki egyedül maradt!
+066 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki új szerelmet talál!
+067 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben a szerelem megőrjíti az embert!
+068 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy esküvőn is el tudnál képzelni!
+069 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy szakítás után hallgatnál!
+070 | SZERELEM_KAPCSOLATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet a párodnak énekelnél!
+
+------------------------------
+BULI, IVÁS ÉS ŐRÜLET – 20 kártya
+Nehézség: közepes | Pont: 2 | Idő: 5 mp
+------------------------------
+
+071 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyre egy egész társaság együtt tud énekelni!
+072 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyre biztosan táncra perdülne a társaság!
+073 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely egy házibuli csúcspontján szólhatna!
+074 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy lakodalomban mindenki ismer!
+075 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben alkohol vagy valamilyen ital szerepel!
+076 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet részegen is mindenki tudna énekelni!
+077 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy fesztiválon tízezrek énekelnének!
+078 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyre szerinted a szüleid is buliztak fiatalon!
+079 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelytől garantáltan beindul a táncparkett!
+080 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelynek a refrénjét mindenki üvöltheti!
+081 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy legénybúcsún lejátszanál!
+082 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy lánybúcsún lejátszanál!
+083 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely tipikus kocsmai éneklős szám!
+084 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy karaokeesten választanál!
+085 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyre vicces táncot lehetne előadni!
+086 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely annyira giccses, hogy már jó!
+087 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet titokban mindenki szeret, de nem vallja be!
+088 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet mindenki ismer, de senki sem tudja pontosan a szövegét!
+089 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelynek a refrénje már az első hangokból felismerhető!
+090 | BULI | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet hajnali háromkor is szívesen énekelnél!
+
+------------------------------
+NEVEK ÉS SZEREPLŐK – 15 kártya
+Nehézség: közepes | Pont: 2 | Idő: 5 mp
+------------------------------
+
+091 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelynek a címében női név szerepel!
+092 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelynek a címében férfinév szerepel!
+093 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valakit a keresztnevén szólítanak meg!
+094 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel a mama vagy a nagymama!
+095 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel az apa vagy az édesapa!
+096 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel a barát vagy a barátnő!
+097 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel egy király vagy egy királynő!
+098 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel egy angyal!
+099 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel egy ördög!
+100 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel egy cigány vagy cigányzenész!
+101 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel egy katona!
+102 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben szerepel egy gyermek!
+103 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valakit becenéven szólítanak!
+104 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki egy másik emberhez beszél!
+105 | NEVEK_SZEREPLŐK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy férfi és egy nő története jelenik meg!
+
+------------------------------
+FÖLDRAJZ ÉS UTAZÁS – 15 kártya
+Nehézség: közepes | Pont: 2 | Idő: 5 mp
+------------------------------
+
+106 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelynek a címében Budapest szerepel!
+107 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben a Balatonról vagy a balatoni nyárról van szó!
+108 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy magyar település neve hangzik el!
+109 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy külföldi város szerepel!
+110 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy ország neve szerepel!
+111 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben tenger vagy óceán szerepel!
+112 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy sziget szerepel!
+113 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben vonattal utaznak!
+114 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben autó vagy autózás szerepel!
+115 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben repülőgép vagy repülés szerepel!
+116 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy út vagy országút szerepel!
+117 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy folyó szerepel!
+118 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy hegy vagy hegycsúcs szerepel!
+119 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben egy idegen országba való utazásról van szó!
+120 | FÖLDRAJZ_UTAZÁS | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy hosszú autóúton hallgatnál!
+
+------------------------------
+KORSZAKOK ÉS ZENEI STÍLUSOK – 20 kártya
+Nehézség: közepes | Pont: 2 | Idő: 5 mp
+------------------------------
+
+121 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar slágert a 70-es évekből!
+122 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar slágert a 80-as évekből!
+123 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar slágert a 90-es évekből!
+124 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar slágert a 2000-es évekből!
+125 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar slágert 2010 és 2019 között!
+126 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar slágert 2020 utánról!
+127 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar rockdalt!
+128 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar rap- vagy hiphopszámot!
+129 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar mulatós dalt!
+130 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy ismert magyar népdalt!
+131 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar popslágert!
+132 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar punkdalt!
+133 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar diszkóslágert!
+134 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar alternatív rockdalt!
+135 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar filmben vagy sorozatban hallható dalt!
+136 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar rajzfilm főcímdalát!
+137 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar előadótól olyan dalt, amelyet az idősebb generáció is ismer!
+138 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar előadótól olyan dalt, amelyet elsősorban a fiatalabb generáció ismer!
+139 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar eurodance-slágert!
+140 | KORSZAK_STÍLUS | KÖZEPES | 2 | 5 | Énekelj egy magyar dalt, amelynek a stílusát a többieknek ki kell találniuk!
+
+------------------------------
+ÉRZELMEK ÉS HANGULATOK – 15 kártya
+Nehézség: közepes | Pont: 2 | Idő: 5 mp
+------------------------------
+
+141 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelytől jobb kedved lesz!
+142 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelytől elszomorodsz!
+143 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely motivál, amikor nincs kedved semmihez!
+144 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy nehéz nap végén hallgatnál!
+145 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely a szabadság érzését adja!
+146 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely a reményről szól!
+147 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki dühös!
+148 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki fél valamitől!
+149 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely a boldogságról szól!
+150 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki megbán valamit!
+151 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben valaki büszke valamire!
+152 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyet egy nosztalgikus pillanatban hallgatnál!
+153 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy hátborzongató hangulatú dalt!
+154 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amely tökéletes lenne egy romantikus film jelenetéhez!
+155 | ÉRZELMEK_HANGULATOK | KÖZEPES | 2 | 5 | Válassz egy hangulatot egy szóval, majd énekelj egy ahhoz illő magyar dalt!
+
+------------------------------
+ÉVSZAKOK, IDŐJÁRÁS ÉS TERMÉSZET – 10 kártya
+Nehézség: közepes | Pont: 2 | Idő: 5 mp
+------------------------------
+
+156 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben a nyár szerepel!
+157 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt a télről vagy a hóról!
+158 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt az őszről!
+159 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt a tavaszról!
+160 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben esik az eső!
+161 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben vihar vagy villámlás szerepel!
+162 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben virág vagy fa szerepel!
+163 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben madár szerepel!
+164 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben napfény vagy napsütés szerepel!
+165 | TERMÉSZET_ÉVSZAKOK | KÖZEPES | 2 | 5 | Énekelj egy dalt, amelyben éjszaka vagy hajnal szerepel!
+
+------------------------------
+EXTRA NEHÉZ KIHÍVÁSOK – 15 kártya
+Nehézség: nehéz | Pont: 3 | Idő: 3 mp
+------------------------------
+
+166 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Találj ki egy megfelelő magyar dalt három másodpercen belül!
+167 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címe a „Ne” szóval kezdődik!
+168 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címe A betűvel kezdődik!
+169 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címében ugyanaz a szó kétszer szerepel!
+170 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címe kérdés!
+171 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címe felszólítást tartalmaz!
+172 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címében szám szerepel!
+173 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címe legfeljebb két szóból áll!
+174 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a címe legalább öt szóból áll!
+175 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalrészletet, amelyben két egymás utáni sor rímel!
+176 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a refrénje magas hangokkal kezdődik!
+177 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy magyar lassú számot!
+178 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy magyar gyors tempójú számot!
+179 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy dalt, amelynek a refrénje teljesen más hangulatú, mint a versszaka!
+180 | EXTRA_NEHÉZ | NEHÉZ | 3 | 3 | Énekelj egy eredetileg két előadó által előadott magyar dalt!
+
+------------------------------
+SPECIÁLIS PARTIKÁRTYÁK – 20 kártya
+Nehézség: nehéz | Pont: 2 | Idő: 5 mp
+Megjegyzés: Ezek végrehajtási kihívások; az időkeret a feladat megkezdésére vonatkozik.
+------------------------------
+
+181 | SPECIÁLIS | NEHÉZ | 2 | 5 | Dúdolj el egy ismert magyar dalt úgy, hogy a többiek kitalálják!
+182 | SPECIÁLIS | NEHÉZ | 2 | 5 | Válassz egy zenei feladatot, és kizárólag a dal refrénjével válaszolj!
+183 | SPECIÁLIS | NEHÉZ | 2 | 5 | Utánozd egy magyar énekes jellegzetes hangját, és énekelj tőle egy dalt!
+184 | SPECIÁLIS | NEHÉZ | 2 | 5 | Válassz egy játékost, és énekeljetek együtt egy magyar dalt!
+185 | SPECIÁLIS | NEHÉZ | 2 | 5 | Kezdj el egy dalt, majd hagyd abba a sort. A következő játékosnak kell folytatnia!
+186 | SPECIÁLIS | NEHÉZ | 2 | 5 | Mondj egy magyar előadót; a következő játékosnak énekelnie kell tőle egy dalt!
+187 | SPECIÁLIS | NEHÉZ | 2 | 5 | Énekelj egy szerelmes dalt úgy, hogy a „szerelem” szó nem hangozhat el!
+188 | SPECIÁLIS | NEHÉZ | 2 | 5 | Énekelj el egy rövid dalrészletet egyetlen levegővel!
+189 | SPECIÁLIS | NEHÉZ | 2 | 5 | Énekelj el egy mulatós dalt rockstílusban, vagy egy rockdalt mulatós stílusban!
+190 | SPECIÁLIS | NEHÉZ | 2 | 5 | Énekelj el egy ismert magyar dalt suttogva!
+191 | SPECIÁLIS | NEHÉZ | 2 | 5 | Énekelj el egy vidám dalt úgy, mintha éppen szakítottak volna veled!
+192 | SPECIÁLIS | NEHÉZ | 2 | 5 | Énekelj el egy szomorú dalt úgy, mintha életed legjobb napja lenne!
+193 | SPECIÁLIS | NEHÉZ | 2 | 5 | Mondj egy magyar dalcímet; a következő játékosnak egy hasonló hangulatú másik dalt kell énekelnie!
+194 | SPECIÁLIS | NEHÉZ | 2 | 5 | Az előző játékos dala után öt másodpercen belül találj egy másikat, amelynek szövegében szerepel ugyanaz a szó!
+195 | SPECIÁLIS | NEHÉZ | 2 | 5 | Válassz egy játékost: ugyanattól az előadótól énekeljetek különböző dalokat! Aki előbb elakad, veszít!
+196 | SPECIÁLIS | NEHÉZ | 2 | 5 | Kezdj el egy magyar dalt; minden játékos csatlakozzon az énekléshez a refrénnél!
+197 | SPECIÁLIS | NEHÉZ | 2 | 5 | Az előző játékos mond egy témát; te egy teljesen más műfajú dalt válassz hozzá!
+198 | SPECIÁLIS | NEHÉZ | 2 | 5 | Mondj három különböző magyar dalt, amelyeknek a szövegében ugyanaz a szó szerepel!
+199 | SPECIÁLIS | NEHÉZ | 2 | 5 | Sorolj fel három magyar előadót, és mindegyiktől énekelj legalább egy rövid részletet!
+200 | SPECIÁLIS | NEHÉZ | 2 | 5 | Énekelj egy olyan magyar dalt, amelyről biztosan tudod, hogy a társaság legalább fele veled fog énekelni!
+
+============================================================
+3. AGENTNEK SZÓLÓ IMPLEMENTÁCIÓS MEGJEGYZÉSEK
+============================================================
+
+Javasolt adattípus (példa, nem kötelező technológia):
+
+{
+  "id": "001",
+  "category": "SZÓKERESŐ",
+  "difficulty": "KÖNNYŰ",
+  "points": 1,
+  "timeLimitSeconds": 5,
+  "prompt": "Énekelj egy magyar dalt, amelynek a szövegében elhangzik a „szerelem” szó!"
+}
+
+Javasolt funkciók:
+- Új játék indítása.
+- Játékosok nevének megadása.
+- Kártya húzása.
+- Visszaszámláló indítása a kártya megjelenésekor.
+- Helyes válasz / pont jóváírása.
+- Passz / sikertelen válasz.
+- Rablási lehetőség.
+- Pontszámok nyilvántartása.
+- Kategóriák és nehézségi szintek szerinti szűrés.
+- Kártyák keverése.
+- Már kijátszott kártyák ismétlésének elkerülése az adott pakli elfogyásáig.
+- Pakli újrakeverése, ha minden kártya elfogyott.
+- Játék vége és eredménylista.
+
+Fontos játékmeneti döntések:
+- A dalnak magyar nyelvűnek kell lennie; magyar előadó idegen nyelvű dala csak akkor fogadható el, ha a játékgazda ezt külön engedélyezi.
+- A feladat teljesítéséhez elég egy rövid, felismerhető részlet; ne kelljen teljes dalszöveget előadni.
+- A szókereső kártyáknál a szó ragozott alakjai elfogadhatók.
+- A szubjektív kategóriáknál (például „bulihangulatú dal”) a társaság többségi szavazata döntsön.
+- A kártya teljesítésekor a játékos kapja a kártyához rendelt pontot.
+- Rablásnál a rabló kapja a kártya pontértékét; az eredeti játékos ne kapjon pontot.
+- A speciális kártyáknál a feladat végrehajtása legyen a pontszerzés feltétele.
+
+Adatminőségi megjegyzések:
+- A kártyapakli 200 saját készítésű feladatot tartalmaz.
+- A kártyák nem tartalmaznak dalcímeket vagy dalszövegeket.
+- Egyes feladatok szubjektívek; a helyi társasági szabályok szerint elfogadhatók vagy szigoríthatók.
+- A 046. kártya („fiú” szó) szándékosan ismétli a 022. kártya keresőszavát; implementáció előtt opcionálisan lecserélhető például „testvér” szóra.

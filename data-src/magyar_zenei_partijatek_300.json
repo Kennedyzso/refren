@@ -1,0 +1,1254 @@
+{
+  "jatek_neve": "Magyar Zenei Partijáték - Bővített Kiadás",
+  "leiras": "Pörgős magyar zenei asszociációs és tudásalapú partijáték több mint 300 feladattal.",
+  "jatekszabaly": {
+    "jatekosok_szama": "2-12 fő",
+    "alapveto_szabalyok": [
+      "Húzzatok egy kártyát a pakliból, és olvassátok fel hangosan a feladatot.",
+      "Csak magyar kötődésű dalok, előadók és zenekarok fogadhatók el (népdalok és megzenésített versek is).",
+      "Egyéni módban a soron következő játékos válaszol, gyorsasági módban az nyer, aki először mond helyes választ.",
+      "Vitás esetekben a társaság közös szavazással dönt."
+    ]
+  },
+  "kategoriak": [
+    {
+      "kategoria_id": "szoasszociacio",
+      "kategoria_nev": "Szóasszociáció (Mondj egy dalt, amiben szerepel a szó...)",
+      "feladatok": [
+        {
+          "id": 1,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZERELEM!"
+        },
+        {
+          "id": 2,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: NYÁR!"
+        },
+        {
+          "id": 3,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ESŐ!"
+        },
+        {
+          "id": 4,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÉJSZAKA!"
+        },
+        {
+          "id": 5,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VONAT!"
+        },
+        {
+          "id": 6,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZÍV!"
+        },
+        {
+          "id": 7,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TŰZ!"
+        },
+        {
+          "id": 8,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VÍZ!"
+        },
+        {
+          "id": 9,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: CSILLAG!"
+        },
+        {
+          "id": 10,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HOLD!"
+        },
+        {
+          "id": 11,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: NAP!"
+        },
+        {
+          "id": 12,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZÉL!"
+        },
+        {
+          "id": 13,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÚT!"
+        },
+        {
+          "id": 14,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HAZAFELÉ!"
+        },
+        {
+          "id": 15,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BUDAPEST!"
+        },
+        {
+          "id": 16,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BALATON!"
+        },
+        {
+          "id": 17,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: DUNA!"
+        },
+        {
+          "id": 18,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VÁROS!"
+        },
+        {
+          "id": 19,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FALU!"
+        },
+        {
+          "id": 20,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: UTCA!"
+        },
+        {
+          "id": 21,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: AUTÓ!"
+        },
+        {
+          "id": 22,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: REPÜLŐ!"
+        },
+        {
+          "id": 23,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HAJÓ!"
+        },
+        {
+          "id": 24,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TENGER!"
+        },
+        {
+          "id": 25,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HEGY!"
+        },
+        {
+          "id": 26,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ERDŐ!"
+        },
+        {
+          "id": 27,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VIRÁG!"
+        },
+        {
+          "id": 28,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: RÓZSA!"
+        },
+        {
+          "id": 29,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MADÁR!"
+        },
+        {
+          "id": 30,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KUTYA!"
+        },
+        {
+          "id": 31,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MACSKA!"
+        },
+        {
+          "id": 32,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: LÓ!"
+        },
+        {
+          "id": 33,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FARKAS!"
+        },
+        {
+          "id": 34,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ANGYAL!"
+        },
+        {
+          "id": 35,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÖRDÖG!"
+        },
+        {
+          "id": 36,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ISTEN!"
+        },
+        {
+          "id": 37,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MENNYORSZÁG!"
+        },
+        {
+          "id": 38,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: POKOL!"
+        },
+        {
+          "id": 39,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÁLOM!"
+        },
+        {
+          "id": 40,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÉBREDÉS!"
+        },
+        {
+          "id": 41,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: REGGEL!"
+        },
+        {
+          "id": 42,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ESTE!"
+        },
+        {
+          "id": 43,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HAJNAL!"
+        },
+        {
+          "id": 44,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: DÉLUTÁN!"
+        },
+        {
+          "id": 45,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: IDŐ!"
+        },
+        {
+          "id": 46,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÓRA!"
+        },
+        {
+          "id": 47,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: PERC!"
+        },
+        {
+          "id": 48,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÉV!"
+        },
+        {
+          "id": 49,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TEGNAP!"
+        },
+        {
+          "id": 50,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HOLNAP!"
+        },
+        {
+          "id": 51,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MA!"
+        },
+        {
+          "id": 52,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÖRÖKKÉ!"
+        },
+        {
+          "id": 53,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SOHA!"
+        },
+        {
+          "id": 54,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MINDIG!"
+        },
+        {
+          "id": 55,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: EGYEDÜL!"
+        },
+        {
+          "id": 56,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: EGYÜTT!"
+        },
+        {
+          "id": 57,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BARÁT!"
+        },
+        {
+          "id": 58,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ELLENSÉG!"
+        },
+        {
+          "id": 59,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ANYA!"
+        },
+        {
+          "id": 60,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: APA!"
+        },
+        {
+          "id": 61,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: GYEREK!"
+        },
+        {
+          "id": 62,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: LÁNY!"
+        },
+        {
+          "id": 63,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FIÚ!"
+        },
+        {
+          "id": 64,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: NŐ!"
+        },
+        {
+          "id": 65,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FÉRFI!"
+        },
+        {
+          "id": 66,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KIRÁLY!"
+        },
+        {
+          "id": 67,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KIRÁLYNŐ!"
+        },
+        {
+          "id": 68,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HERCEG!"
+        },
+        {
+          "id": 69,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BOHÓC!"
+        },
+        {
+          "id": 70,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TÁNC!"
+        },
+        {
+          "id": 71,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ZENE!"
+        },
+        {
+          "id": 72,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: DAL!"
+        },
+        {
+          "id": 73,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: GITÁR!"
+        },
+        {
+          "id": 74,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ZONGORA!"
+        },
+        {
+          "id": 75,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: DOB!"
+        },
+        {
+          "id": 76,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: RÁDIÓ!"
+        },
+        {
+          "id": 77,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BULI!"
+        },
+        {
+          "id": 78,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BOR!"
+        },
+        {
+          "id": 79,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SÖR!"
+        },
+        {
+          "id": 80,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: PÁLINKA!"
+        },
+        {
+          "id": 81,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KÁVÉ!"
+        },
+        {
+          "id": 82,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: CIGARETTA!"
+        },
+        {
+          "id": 83,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FÜST!"
+        },
+        {
+          "id": 84,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: PÉNZ!"
+        },
+        {
+          "id": 85,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ARANY!"
+        },
+        {
+          "id": 86,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: EZÜST!"
+        },
+        {
+          "id": 87,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: GYÉMÁNT!"
+        },
+        {
+          "id": 88,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KŐ!"
+        },
+        {
+          "id": 89,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VAS!"
+        },
+        {
+          "id": 90,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÜVEG!"
+        },
+        {
+          "id": 91,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TÜKÖR!"
+        },
+        {
+          "id": 92,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: AJTÓ!"
+        },
+        {
+          "id": 93,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ABLAK!"
+        },
+        {
+          "id": 94,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FAL!"
+        },
+        {
+          "id": 95,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TETŐ!"
+        },
+        {
+          "id": 96,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HÁZ!"
+        },
+        {
+          "id": 97,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: OTTHON!"
+        },
+        {
+          "id": 98,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZOBA!"
+        },
+        {
+          "id": 99,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÁGY!"
+        },
+        {
+          "id": 100,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: CSÓK!"
+        },
+        {
+          "id": 101,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÖLELÉS!"
+        },
+        {
+          "id": 102,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KÖNNY!"
+        },
+        {
+          "id": 103,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MOSOLY!"
+        },
+        {
+          "id": 104,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: NEVETÉS!"
+        },
+        {
+          "id": 105,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SÍRÁS!"
+        },
+        {
+          "id": 106,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FÁJDALOM!"
+        },
+        {
+          "id": 107,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BOLDOGSÁG!"
+        },
+        {
+          "id": 108,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZABADSÁG!"
+        },
+        {
+          "id": 109,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: BÖRTÖN!"
+        },
+        {
+          "id": 110,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: LÁNC!"
+        },
+        {
+          "id": 111,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZÁRNY!"
+        },
+        {
+          "id": 112,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: REPÜLÉS!"
+        },
+        {
+          "id": 113,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ZUHANÁS!"
+        },
+        {
+          "id": 114,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TÉL!"
+        },
+        {
+          "id": 115,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TAVASZ!"
+        },
+        {
+          "id": 116,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ŐSZ!"
+        },
+        {
+          "id": 117,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HÓ!"
+        },
+        {
+          "id": 118,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: JÉG!"
+        },
+        {
+          "id": 119,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FAGY!"
+        },
+        {
+          "id": 120,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MELEG!"
+        },
+        {
+          "id": 121,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HIDEG!"
+        },
+        {
+          "id": 122,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FÉNY!"
+        },
+        {
+          "id": 123,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SÖTÉTSÉG!"
+        },
+        {
+          "id": 124,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÁRNYÉK!"
+        },
+        {
+          "id": 125,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZÍN!"
+        },
+        {
+          "id": 126,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: PIROS!"
+        },
+        {
+          "id": 127,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KÉK!"
+        },
+        {
+          "id": 128,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FEKETE!"
+        },
+        {
+          "id": 129,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FEHÉR!"
+        },
+        {
+          "id": 130,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ZÖLD!"
+        },
+        {
+          "id": 131,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SÁRGA!"
+        },
+        {
+          "id": 132,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZÜRKE!"
+        },
+        {
+          "id": 133,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VÉR!"
+        },
+        {
+          "id": 134,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: LÉLEK!"
+        },
+        {
+          "id": 135,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TEST!"
+        },
+        {
+          "id": 136,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZEM!"
+        },
+        {
+          "id": 137,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: KÉZ!"
+        },
+        {
+          "id": 138,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: SZÁJ!"
+        },
+        {
+          "id": 139,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HANG!"
+        },
+        {
+          "id": 140,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: CSEND!"
+        },
+        {
+          "id": 141,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ZAJ!"
+        },
+        {
+          "id": 142,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VIHAR!"
+        },
+        {
+          "id": 143,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VILLÁM!"
+        },
+        {
+          "id": 144,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: MENNYDÖRGÉS!"
+        },
+        {
+          "id": 145,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FELHŐ!"
+        },
+        {
+          "id": 146,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: ÉGBOLT!"
+        },
+        {
+          "id": 147,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: FÖLD!"
+        },
+        {
+          "id": 148,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: VILÁG!"
+        },
+        {
+          "id": 149,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: HATÁR!"
+        },
+        {
+          "id": 150,
+          "feladat": "Mondj egy dalt, amiben szerepel a szó: TÉRKÉP!"
+        }
+      ]
+    },
+    {
+      "kategoria_id": "eloadok_zenekarok",
+      "kategoria_nev": "Előadók és zenekarok",
+      "feladatok": [
+        {
+          "id": 151,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Omega!"
+        },
+        {
+          "id": 152,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Illés!"
+        },
+        {
+          "id": 153,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Metró!"
+        },
+        {
+          "id": 154,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: LGT (Locomotiv GT)!"
+        },
+        {
+          "id": 155,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Republic!"
+        },
+        {
+          "id": 156,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Tankcsapda!"
+        },
+        {
+          "id": 157,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Quimby!"
+        },
+        {
+          "id": 158,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Kispál és a Borz!"
+        },
+        {
+          "id": 159,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Kowalsky meg a Vega!"
+        },
+        {
+          "id": 160,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Halott Pénz!"
+        },
+        {
+          "id": 161,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Wellhello!"
+        },
+        {
+          "id": 162,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Majka!"
+        },
+        {
+          "id": 163,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Punnany Massif!"
+        },
+        {
+          "id": 164,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Bagossy Brothers Company!"
+        },
+        {
+          "id": 165,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Carson Coma!"
+        },
+        {
+          "id": 166,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Elefánt!"
+        },
+        {
+          "id": 167,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: 30Y!"
+        },
+        {
+          "id": 168,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Vad Fruttik!"
+        },
+        {
+          "id": 169,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Csaknekedkislány!"
+        },
+        {
+          "id": 170,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Hiperkarma!"
+        },
+        {
+          "id": 171,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Hooligans!"
+        },
+        {
+          "id": 172,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Neoton Família!"
+        },
+        {
+          "id": 173,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Hungária!"
+        },
+        {
+          "id": 174,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Eddá (Edda Művek)!"
+        },
+        {
+          "id": 175,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Bikini!"
+        },
+        {
+          "id": 176,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: P. Mobil!"
+        },
+        {
+          "id": 177,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Beatrice!"
+        },
+        {
+          "id": 178,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Demjén Ferenc!"
+        },
+        {
+          "id": 179,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Révész Sándor!"
+        },
+        {
+          "id": 180,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Koncz Zsuzsa!"
+        },
+        {
+          "id": 181,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Kovács Kati!"
+        },
+        {
+          "id": 182,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Zalatnay Sarolta!"
+        },
+        {
+          "id": 183,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Cseh Tamás!"
+        },
+        {
+          "id": 184,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Bródy János!"
+        },
+        {
+          "id": 185,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Ákos!"
+        },
+        {
+          "id": 186,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Rúzsa Magdi!"
+        },
+        {
+          "id": 187,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Tóth Gabi!"
+        },
+        {
+          "id": 188,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Tóth Vera!"
+        },
+        {
+          "id": 189,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Radics Gigi!"
+        },
+        {
+          "id": 190,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: ByeAlex és a Slepp!"
+        },
+        {
+          "id": 191,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Irie Maffia!"
+        },
+        {
+          "id": 192,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Anna and the Barbies!"
+        },
+        {
+          "id": 193,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Honeybeast!"
+        },
+        {
+          "id": 194,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Margaret Island!"
+        },
+        {
+          "id": 195,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Blahalouisiana!"
+        },
+        {
+          "id": 196,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Esti Kornél!"
+        },
+        {
+          "id": 197,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Aurevoir.!"
+        },
+        {
+          "id": 198,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Bohemian Betyars!"
+        },
+        {
+          "id": 199,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Parno Graszt!"
+        },
+        {
+          "id": 200,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Besh o droM!"
+        },
+        {
+          "id": 201,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Krúbi!"
+        },
+        {
+          "id": 202,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Beton.Hofi!"
+        },
+        {
+          "id": 203,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Dzsúdló!"
+        },
+        {
+          "id": 204,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Azahriah!"
+        },
+        {
+          "id": 205,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Desh!"
+        },
+        {
+          "id": 206,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Pogány Induló!"
+        },
+        {
+          "id": 207,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: T. Danny!"
+        },
+        {
+          "id": 208,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: KKevin!"
+        },
+        {
+          "id": 209,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Manuel!"
+        },
+        {
+          "id": 210,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Valmar!"
+        },
+        {
+          "id": 211,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Follow The Flow!"
+        },
+        {
+          "id": 212,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: BSW!"
+        },
+        {
+          "id": 213,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Hiro!"
+        },
+        {
+          "id": 214,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: AK26!"
+        },
+        {
+          "id": 215,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Essemm!"
+        },
+        {
+          "id": 216,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Sub Bass Monster!"
+        },
+        {
+          "id": 217,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Ganxsta Zolee és a Kartel!"
+        },
+        {
+          "id": 218,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Belga!"
+        },
+        {
+          "id": 219,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Animal Cannibals!"
+        },
+        {
+          "id": 220,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Rapülők!"
+        },
+        {
+          "id": 221,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Jazz+Az!"
+        },
+        {
+          "id": 222,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Bon-Bon!"
+        },
+        {
+          "id": 223,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: TNT!"
+        },
+        {
+          "id": 224,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Ámokfutók!"
+        },
+        {
+          "id": 225,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: UFO!"
+        },
+        {
+          "id": 226,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Kozmix!"
+        },
+        {
+          "id": 227,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Groovehouse!"
+        },
+        {
+          "id": 228,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: V-Tech!"
+        },
+        {
+          "id": 229,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Fiesta!"
+        },
+        {
+          "id": 230,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Romantic!"
+        },
+        {
+          "id": 231,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: NOX!"
+        },
+        {
+          "id": 232,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Zorán!"
+        },
+        {
+          "id": 233,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Máté Péter!"
+        },
+        {
+          "id": 234,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Szécsi Pál!"
+        },
+        {
+          "id": 235,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Korda György!"
+        },
+        {
+          "id": 236,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Balázs Klári!"
+        },
+        {
+          "id": 237,
+          "feladat": "Mondj egy dalt ettől az előadótól/zenekartól: Zámbó Jimmy!"
+        }
+      ]
+    },
+    {
+      "kategoria_id": "hangulat_elethelyzet",
+      "kategoria_nev": "Hangulatok, élethelyzetek és témák",
+      "feladatok": [
+        {
+          "id": 238,
+          "feladat": "Egy klasszikus szakítós dal, amire jó sírni."
+        },
+        {
+          "id": 239,
+          "feladat": "Egy dal, ami nélkül nincs magyar esküvő."
+        },
+        {
+          "id": 240,
+          "feladat": "Egy igazi nyári fesztiválhimnusz."
+        },
+        {
+          "id": 241,
+          "feladat": "Egy dal, ami tipikusan autóvezetéshez, hosszú útra való."
+        },
+        {
+          "id": 242,
+          "feladat": "Egy házibuli-sláger, amit hajnal 3-kor mindenki teli torokból üvölt."
+        },
+        {
+          "id": 243,
+          "feladat": "Egy dal, ami a honvágyról vagy a külföldre költözésről szól."
+        },
+        {
+          "id": 244,
+          "feladat": "Egy dal, ami egy konkrét magyar városról vagy tájegységről szól."
+        },
+        {
+          "id": 245,
+          "feladat": "Egy dal, aminek a címében egy női név szerepel."
+        },
+        {
+          "id": 246,
+          "feladat": "Egy dal, aminek a címében egy férfi név szerepel."
+        },
+        {
+          "id": 247,
+          "feladat": "Egy dal, aminek a címében egy szám szerepel."
+        },
+        {
+          "id": 248,
+          "feladat": "Egy dal, ami a munkáról vagy a hétfő reggelekről szól."
+        },
+        {
+          "id": 249,
+          "feladat": "Egy dal, ami a péntek estéről vagy a hétvégéről szól."
+        },
+        {
+          "id": 250,
+          "feladat": "Egy lassú, romantikus dal első tánchoz."
+        },
+        {
+          "id": 251,
+          "feladat": "Egy lázadó, rendszerkritikus vagy társadalomkritikus dal."
+        },
+        {
+          "id": 252,
+          "feladat": "Egy vicces, ironikus vagy paródia jellegű magyar dal."
+        },
+        {
+          "id": 253,
+          "feladat": "Egy dal, ami egy film vagy sorozat betétdala volt."
+        },
+        {
+          "id": 254,
+          "feladat": "Egy dal, ami az iskoláról, ballagásról vagy a diákkorról szól."
+        },
+        {
+          "id": 255,
+          "feladat": "Egy karácsonyi vagy téli hangulatú magyar dal."
+        },
+        {
+          "id": 256,
+          "feladat": "Egy dal, amiben egy ital neve szerepel a címben vagy a refrénben."
+        },
+        {
+          "id": 257,
+          "feladat": "Egy dal, ami az öregedésről vagy az idő múlásáról szól."
+        },
+        {
+          "id": 258,
+          "feladat": "Egy dal, ami a barátságról szól."
+        },
+        {
+          "id": 259,
+          "feladat": "Egy dal, ami egy édesanyához vagy édesapához szól."
+        },
+        {
+          "id": 260,
+          "feladat": "Egy dal, amiben fütyülnek, dúdolnak vagy halandzsáznak."
+        },
+        {
+          "id": 261,
+          "feladat": "Egy dal, aminek a videoklipje nagyon híres vagy emlékezetes."
+        },
+        {
+          "id": 262,
+          "feladat": "Egy dal, amiben egy állat a főszereplő."
+        }
+      ]
+    },
+    {
+      "kategoria_id": "korszak_mufaj",
+      "kategoria_nev": "Korszakok, műfajok és stílusok",
+      "feladatok": [
+        {
+          "id": 263,
+          "feladat": "Egy magyar dal az 1960-as vagy 1970-es évekből."
+        },
+        {
+          "id": 264,
+          "feladat": "Egy magyar sláger az 1980-as évekből."
+        },
+        {
+          "id": 265,
+          "feladat": "Egy magyar pop- vagy rockdal az 1990-es évekből."
+        },
+        {
+          "id": 266,
+          "feladat": "Egy magyar sláger a 2000-es évek elejéről (2000–2009)."
+        },
+        {
+          "id": 267,
+          "feladat": "Egy magyar dal a 2010-es évekből."
+        },
+        {
+          "id": 268,
+          "feladat": "Egy magyar dal, ami 2020 után jelent meg."
+        },
+        {
+          "id": 269,
+          "feladat": "Egy klasszikus magyar rockballada."
+        },
+        {
+          "id": 270,
+          "feladat": "Egy magyar punk- vagy ska-dal."
+        },
+        {
+          "id": 271,
+          "feladat": "Egy magyar hiphop- vagy rapszám."
+        },
+        {
+          "id": 272,
+          "feladat": "Egy magyar mulatós vagy lakodalmas sláger."
+        },
+        {
+          "id": 273,
+          "feladat": "Egy ismert magyar népdal."
+        },
+        {
+          "id": 274,
+          "feladat": "Egy híres magyar költő megzenésített verse (pl. Petőfi, József Attila, Ady)."
+        },
+        {
+          "id": 275,
+          "feladat": "Egy magyar rajzfilm vagy mesefilm főcímdala."
+        },
+        {
+          "id": 276,
+          "feladat": "Egy magyar musicalből vagy rockoperából származó dal."
+        },
+        {
+          "id": 277,
+          "feladat": "Egy magyar Eurovíziós Dalfesztiválon szerepelt dal."
+        },
+        {
+          "id": 278,
+          "feladat": "Egy magyar alternatív / indie zenekar dala."
+        },
+        {
+          "id": 279,
+          "feladat": "Egy magyar elektronikus / drum and bass / house szám (amiben van magyar ének/szöveg)."
+        },
+        {
+          "id": 280,
+          "feladat": "Egy magyar reggae- vagy funk-stílusú dal."
+        },
+        {
+          "id": 281,
+          "feladat": "Egy magyar duett (két különböző előadó közös dala)."
+        },
+        {
+          "id": 282,
+          "feladat": "Egy magyar előadó angol nyelvű dala."
+        }
+      ]
+    },
+    {
+      "kategoria_id": "specialis_kihivasok",
+      "kategoria_nev": "Speciális kreatív kihívások",
+      "feladatok": [
+        {
+          "id": 283,
+          "feladat": "Mondj egy dalt, aminek a címe pontosan EGY szóból áll!"
+        },
+        {
+          "id": 284,
+          "feladat": "Mondj egy dalt, aminek a címe legalább ÖT szóból áll!"
+        },
+        {
+          "id": 285,
+          "feladat": "Mondj egy dalt, ami egy kérdéssel kezdődik vagy a címe egy kérdés!"
+        },
+        {
+          "id": 286,
+          "feladat": "Mondj egy olyan dalt, amiben egy híres magyar vagy külföldi személy nevét említik!"
+        },
+        {
+          "id": 287,
+          "feladat": "Mondj egy dalt, amiben egy szín szerepel a címben!"
+        },
+        {
+          "id": 288,
+          "feladat": "Mondj egy dalt, amiben egy nap vagy hónap neve szerepel!"
+        },
+        {
+          "id": 289,
+          "feladat": "Mondj egy dalt, amit eredetileg egy külföldi dal magyar feldolgozásaként (átirataként) ismerünk!"
+        },
+        {
+          "id": 290,
+          "feladat": "Mondj egy dalt, amiben legalább három különböző előadó/rapper szerepel (közreműködés)!"
+        },
+        {
+          "id": 291,
+          "feladat": "Mondj egy dalt, aminek a címében egy ellentétpár van (pl. fent-lent, hideg-meleg, fekete-fehér)!"
+        },
+        {
+          "id": 292,
+          "feladat": "Mondj egy dalt, amiben egy közlekedési eszköz szerepel a címben!"
+        },
+        {
+          "id": 293,
+          "feladat": "Mondj egy dalt, aminek az előadója egy női szólóénekes!"
+        },
+        {
+          "id": 294,
+          "feladat": "Mondj egy dalt, aminek az előadója egy olyan zenekar, amiben női énekes van!"
+        },
+        {
+          "id": 295,
+          "feladat": "Mondj egy dalt, ami egy magyar tehetségkutatóban (pl. Megasztár, X-Faktor, Dal) tűnt fel először!"
+        },
+        {
+          "id": 296,
+          "feladat": "Mondj egy dalt, amiben egy hangszer neve szerepel a szövegben!"
+        },
+        {
+          "id": 297,
+          "feladat": "Mondj egy olyan dalt, amiben nincs refrén, vagy csak instrumentális/minimális szövegű, mégis mindenki ismeri!"
+        },
+        {
+          "id": 298,
+          "feladat": "Mondj egy dalt, amiben valamilyen étel vagy gyümölcs neve szerepel!"
+        },
+        {
+          "id": 299,
+          "feladat": "Mondj egy dalt, aminek a címében egy testrész szerepel!"
+        },
+        {
+          "id": 300,
+          "feladat": "Mondj egy dalt, ami egy konkrét dátumot vagy évszámot említ!"
+        },
+        {
+          "id": 301,
+          "feladat": "Mondj egy dalt, ami egy híres magyar reklám zenéje volt!"
+        },
+        {
+          "id": 302,
+          "feladat": "Mondj egy dalt, aminek a címe ugyanaz, mint egy másik, teljesen különböző magyar dalé!"
+        }
+      ]
+    }
+  ],
+  "osszes_feladat_szama": 302
+}
