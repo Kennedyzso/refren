@@ -2,7 +2,7 @@ import { cards } from './deck.ts'
 import type { Action, Card, Difficulty, GameState, Player, Settings, TimerMode } from './types.ts'
 
 export const PLAYER_COLORS = [
-  '#24398f',
+  '#e8a317',
   '#c43b78',
   '#0f7a62',
   '#c46a12',
@@ -21,7 +21,7 @@ const DIFFICULTIES: Difficulty[] = ['konnyu', 'kozepes', 'nehez']
 export function defaultSettings(): Settings {
   return {
     mode: 'egyeni',
-    endType: 'rounds',
+    endType: 'manual',
     rounds: 20,
     minutes: 20,
     timer: 'off',
@@ -29,10 +29,11 @@ export function defaultSettings(): Settings {
     difficulties: [...DIFFICULTIES],
     sound: true,
     askSong: false,
-    scoring: 'weighted',
+    scoring: 'flat',
     hideSinging: false,
     showBanButton: false,
     showBanned: false,
+    allowSteal: true,
   }
 }
 
@@ -327,7 +328,7 @@ export function reduceGame(state: GameState, action: Action): GameState {
     }
     case 'open-steal': {
       if (state.phase !== 'live') return state
-      if (state.players.length < 2) {
+      if (!state.settings.allowSteal || state.players.length < 2) {
         return {
           ...state,
           log: [...(state.log ?? []), noteOf(state, 'miss', null, false, 0)],
@@ -359,7 +360,7 @@ export function reduceGame(state: GameState, action: Action): GameState {
     }
     case 'timeout': {
       if (state.phase !== 'live') return state
-      if (state.settings.mode === 'gyors' || state.players.length < 2) {
+      if (state.settings.mode === 'gyors' || state.players.length < 2 || !state.settings.allowSteal) {
         return { ...state, timedOut: true }
       }
       return { ...state, phase: 'steal', timedOut: true, notice: null }

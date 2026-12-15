@@ -18,7 +18,7 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
         <h2>Egyéni kihívás</h2>
         <p>
           A játékosok sorban kerülnek. A soron lévő felolvassa a kártyát, és válaszol. Ha helyes a megoldás, övé a pont.
-          Ha nem tudja, vagy lejár az idő, a többiek rabolhatnak: aki először helyes választ ad, az viszi a pontot.
+          Ha nem tudja, vagy lejár az idő, a többiek rabolhatnak: aki először helyes választ ad, az viszi a pontot. A rablás a beállításokban kikapcsolható, ilyenkor a kártyára nem jár pont.
         </p>
         <h2>Gyorsasági verseny</h2>
         <p>
@@ -28,6 +28,7 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
         <h2>Mi számít jónak?</h2>
         <ul>
           <li>Magyar kötődésű dal, előadó, népdal vagy megzenésített vers.</li>
+          <li>Ha vita van, a társaság szavaz.</li>
           <li>Szókeresőnél a ragozott alak is jó.</li>
           <li>Ugyanaz a dal egy partiban csak egyszer ér pontot. A címét érdemes feljegyezni.</li>
           <li>A színpados kártyánál nem elég kimondani a címet: a feladatot meg is kell csinálni.</li>

@@ -32,6 +32,7 @@ export default function App() {
         hideSinging: saved.settings.hideSinging,
         showBanButton: saved.settings.showBanButton,
         showBanned: saved.settings.showBanned,
+        allowSteal: saved.settings.allowSteal,
       },
     }
     return withSingingSetting(withBannedSetting(patched, saved.settings.showBanned, initialBanned), saved.settings.hideSinging)
@@ -73,7 +74,9 @@ export default function App() {
           askSong: next.askSong,
           showBanButton: next.showBanButton,
           hideSinging: next.hideSinging,
+          allowSteal: next.allowSteal,
         },
+        phase: current.phase === 'steal' && !next.allowSteal ? 'live' : current.phase,
       }
       const withBan = current.settings.showBanned === next.showBanned ? patched : withBannedSetting(patched, next.showBanned, bannedIds)
       if (current.settings.hideSinging === next.hideSinging) return withBan

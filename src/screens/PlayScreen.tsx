@@ -143,7 +143,7 @@ export function PlayScreen({
           <p className="card-meta">
             {game.current.category} · {difficultyLabel(game.current.difficulty)} · {points} pont
           </p>
-          <p className="hint">{game.current.hint}</p>
+          {game.current.hint && <p className="hint">{game.current.hint}</p>}
           {game.notice && (
             <p className="toast" role="status">
               {game.notice}
@@ -171,8 +171,16 @@ export function PlayScreen({
               >
                 {doneLabel}
               </button>
-              <button className="btn btn-ghost" type="button" onClick={() => dispatch({ type: 'open-steal' })}>
-                {game.players.length > 1 ? 'Nem tudom, raboljatok' : 'Nem tudom'}
+              <button
+                className="btn btn-ghost"
+                type="button"
+                onClick={() =>
+                  dispatch(
+                    game.settings.allowSteal && game.players.length > 1 ? { type: 'open-steal' } : { type: 'nobody' },
+                  )
+                }
+              >
+                {game.settings.allowSteal && game.players.length > 1 ? 'Nem tudom, raboljatok' : 'Nem tudom'}
               </button>
             </div>
           )}

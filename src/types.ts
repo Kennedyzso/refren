@@ -43,6 +43,7 @@ export type Settings = {
   hideSinging: boolean
   showBanButton: boolean
   showBanned: boolean
+  allowSteal: boolean
 }
 
 export type Player = {

@@ -123,8 +123,8 @@ export function SetupScreen({
         <div className="segmented">
           {(
             [
-              ['weighted', 'Nehézség szerint'],
               ['flat', 'Minden kártya 1 pont'],
+              ['weighted', 'Nehézség szerint'],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -150,10 +150,10 @@ export function SetupScreen({
         <div className="segmented">
           {(
             [
+              ['manual', 'Amíg akarjuk'],
               ['rounds', 'Kártyaszám'],
               ['minutes', 'Idő'],
               ['deck', 'Egész pakli'],
-              ['manual', 'Amíg akarjuk'],
             ] as const
           ).map(([value, label]) => (
             <button

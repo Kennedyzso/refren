@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import type { Card, CardLayout } from '../types.ts'
 
 function sizeClass(layout: CardLayout, headline: string): string {
@@ -17,27 +18,36 @@ function sizeClass(layout: CardLayout, headline: string): string {
 }
 
 export function CardFace({ card }: { card: Card }) {
+  const copyRef = useRef<HTMLDivElement>(null)
+  const headlineRef = useRef<HTMLHeadingElement>(null)
+
+  useLayoutEffect(() => {
+    const copy = copyRef.current
+    const headline = headlineRef.current
+    if (!copy || !headline) return
+
+    const fit = () => {
+      headline.style.fontSize = ''
+      let size = parseFloat(getComputedStyle(headline).fontSize)
+      while (copy.scrollHeight > copy.clientHeight + 1 && size > 14) {
+        size -= 1
+        headline.style.fontSize = `${size}px`
+      }
+    }
+
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(copy)
+    return () => observer.disconnect()
+  }, [card.headline, card.kicker])
+
   return (
     <article className={`card-face layout-${card.layout}`} aria-label={card.prompt}>
-      <svg className="card-waves" viewBox="0 0 340 480" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          d="M188 -20C262 40 168 110 246 186C324 262 196 318 262 400C304 452 214 470 250 510"
-          fill="none"
-          stroke="#f6bfd6"
-          strokeWidth="46"
-          strokeLinecap="round"
-        />
-        <path
-          d="M236 -30C310 48 214 128 292 210C370 292 228 352 300 438C338 486 250 500 286 540"
-          fill="none"
-          stroke="#f8d0e2"
-          strokeWidth="34"
-          strokeLinecap="round"
-        />
-      </svg>
-      <div className="card-copy">
+      <div className="card-copy" ref={copyRef}>
         <p className="card-kicker">{card.kicker}</p>
-        <h2 className={`card-headline ${sizeClass(card.layout, card.headline)}`}>{card.headline}</h2>
+        <h2 ref={headlineRef} className={`card-headline ${sizeClass(card.layout, card.headline)}`}>
+          {card.headline}
+        </h2>
       </div>
     </article>
   )

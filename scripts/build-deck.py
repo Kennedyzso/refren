@@ -238,12 +238,12 @@ def fold(value: str) -> str:
 
 def hint_for(kind: str, layout: str) -> str:
     if layout == "keyword":
-        return "A ragozott alak is jó."
+        return ""
     if layout == "artist":
         return "Elég egy felismerhető dalrészlet."
     if kind == "perform":
-        return "Itt meg is kell mutatni. Vitában a társaság szavaz."
-    return "Ha vita van, a társaság szavaz."
+        return ""
+    return ""
 
 
 def seconds_for(kind: str, difficulty: str) -> int:

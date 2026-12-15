@@ -41,6 +41,7 @@ export function sanitizeSettings(value: Partial<Settings> | undefined): Settings
     hideSinging: typeof value.hideSinging === 'boolean' ? value.hideSinging : base.hideSinging,
     showBanButton: typeof value.showBanButton === 'boolean' ? value.showBanButton : base.showBanButton,
     showBanned: typeof value.showBanned === 'boolean' ? value.showBanned : base.showBanned,
+    allowSteal: typeof value.allowSteal === 'boolean' ? value.allowSteal : base.allowSteal,
   }
 }
 
