@@ -18,7 +18,7 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
         <h2>Egyéni kihívás</h2>
         <p>
           A játékosok sorban kerülnek. A soron lévő felolvassa a kártyát, és válaszol. Ha helyes a megoldás, övé a pont.
-          Ha nem tudja, vagy lejár az idő, a többiek rabolhatnak: aki először helyes választ ad, az viszi a pontot. A rablás a beállításokban kikapcsolható, ilyenkor a kártyára nem jár pont.
+          Ha nem tudja, vagy lejár az idő, a többiek rabolhatnak: aki először helyes választ ad, az viszi a pontot. A rablás új parti indításakor kikapcsolható, ilyenkor a kártyára nem jár pont.
         </p>
         <h2>Gyorsasági verseny</h2>
         <p>

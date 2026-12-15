@@ -280,6 +280,7 @@ input:focus-visible {
 }
 
 .prose h2, .panel h2 { font-size: 1.15rem; margin: 0.2rem 0 0.45rem; }
+.setup-subhead { margin-top: 1rem; }
 
 .prose p, .prose li { line-height: 1.5; }
 

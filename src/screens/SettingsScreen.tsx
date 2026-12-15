@@ -40,20 +40,6 @@ export function SettingsScreen({
       <section className="panel">
         <button
           type="button"
-          className={settings.allowSteal ? 'setting-row is-on' : 'setting-row'}
-          aria-pressed={settings.allowSteal}
-          onClick={() => onChange({ ...settings, allowSteal: !settings.allowSteal })}
-        >
-          <span>
-            <strong>Rablás</strong>
-            <small>Egyéni módban, ha valaki nem tudja, a többiek elvihetik a pontot. Kikapcsolva a kártya pont nélkül megy tovább.</small>
-          </span>
-          <i>{settings.allowSteal ? 'Be' : 'Ki'}</i>
-        </button>
-      </section>
-      <section className="panel">
-        <button
-          type="button"
           className={settings.askSong ? 'setting-row is-on' : 'setting-row'}
           aria-pressed={settings.askSong}
           onClick={() => onChange({ ...settings, askSong: !settings.askSong })}
