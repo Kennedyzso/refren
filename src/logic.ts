@@ -31,9 +31,11 @@ export function defaultSettings(): Settings {
     askSong: false,
     scoring: 'flat',
     hideSinging: false,
+    singing: 'sing',
     showBanButton: false,
     showBanned: false,
     allowSteal: true,
+    actionsUnderCard: true,
   }
 }
 
@@ -46,6 +48,23 @@ export function shuffle<T>(items: readonly T[]): T[] {
     copy[swap] = current
   }
   return copy
+}
+
+export function cardForPlay(card: Card, settings: Settings): Card {
+  if (settings.singing !== 'name' || card.kind === 'perform') return card
+  return { ...card, headline: softenSinging(card.headline), prompt: softenSinging(card.prompt) }
+}
+
+function softenSinging(text: string): string {
+  return text
+    .replace(/Énekelj el/g, 'Mondj')
+    .replace(/énekelj el/g, 'mondj')
+    .replace(/Énekeld el/g, 'Mondd')
+    .replace(/énekeld el/g, 'mondd')
+    .replace(/Énekelj/g, 'Mondj')
+    .replace(/énekelj/g, 'mondj')
+    .replace(/Énekeld/g, 'Mondd')
+    .replace(/énekeld/g, 'mondd')
 }
 
 export function requiresSinging(card: Card): boolean {
@@ -123,6 +142,7 @@ export function createGame(settings: Settings, names: string[], bannedIds: reado
     songClash: false,
     ending: false,
     timedOut: false,
+    history: [],
   }
 }
 
@@ -265,6 +285,13 @@ export function withBannedSetting(state: GameState, showBanned: boolean, bannedI
   return freshTurn({ ...state, settings: nextSettings, drawPile, discardPile }, next, false)
 }
 
+const UNDO_LIMIT = 5
+
+function remember(before: GameState, after: GameState): GameState {
+  const history = [...(before.history ?? []), { ...before, history: [] }].slice(-UNDO_LIMIT)
+  return { ...after, history }
+}
+
 function freshTurn(state: GameState, next: NonNullable<ReturnType<typeof pullNext>>, advance: boolean): GameState {
   return {
     ...state,
@@ -287,10 +314,16 @@ export function reduceGame(state: GameState, action: Action): GameState {
     case 'flag-ending':
       return state.ending ? state : { ...state, ending: true }
     case 'finish':
-      return state.phase === 'over' ? state : { ...state, phase: 'over' }
+      return state.phase === 'over' ? state : remember(state, { ...state, phase: 'over' })
+    case 'undo': {
+      const history = state.history ?? []
+      const previous = history[history.length - 1]
+      if (!previous) return state
+      return { ...previous, history: history.slice(0, -1) }
+    }
     case 'begin-claim': {
       if (state.phase !== 'live' && state.phase !== 'steal') return state
-      if (!state.settings.askSong) return award(state, action.playerId, action.stolen, '')
+      if (!state.settings.askSong) return remember(state, award(state, action.playerId, action.stolen, ''))
       return {
         ...state,
         phase: 'claim',
@@ -324,12 +357,12 @@ export function reduceGame(state: GameState, action: Action): GameState {
           notice: 'Ez a dal már volt ebben a partijban.',
         }
       }
-      return award(state, state.pendingPlayerId, state.pendingStolen, title)
+      return remember(state, award(state, state.pendingPlayerId, state.pendingStolen, title))
     }
     case 'open-steal': {
       if (state.phase !== 'live') return state
       if (!state.settings.allowSteal || state.players.length < 2) {
-        return {
+        return remember(state, {
           ...state,
           log: [...(state.log ?? []), noteOf(state, 'miss', null, false, 0)],
           phase: 'discarded',
@@ -339,13 +372,13 @@ export function reduceGame(state: GameState, action: Action): GameState {
           lastStolen: false,
           timedOut: false,
           notice: null,
-        }
+        })
       }
-      return { ...state, phase: 'steal', notice: null, timedOut: state.timedOut }
+      return remember(state, { ...state, phase: 'steal', notice: null, timedOut: state.timedOut })
     }
     case 'nobody': {
       if (state.phase !== 'live' && state.phase !== 'steal') return state
-      return {
+      return remember(state, {
         ...state,
         log: [...(state.log ?? []), noteOf(state, 'miss', null, false, 0)],
         phase: 'discarded',
@@ -356,7 +389,7 @@ export function reduceGame(state: GameState, action: Action): GameState {
         timedOut: false,
         notice: null,
         songClash: false,
-      }
+      })
     }
     case 'timeout': {
       if (state.phase !== 'live') return state
@@ -375,16 +408,17 @@ export function reduceGame(state: GameState, action: Action): GameState {
     }
     case 'skip': {
       if (state.phase !== 'live' && state.phase !== 'steal') return state
-      const next = pullNext({ ...state, discardPile: [...state.discardPile, state.current], drawPile: state.drawPile })
-      if (!next) return { ...state, phase: 'over', discardPile: [...state.discardPile, state.current], drawPile: [] }
-      return freshTurn({ ...state, discardPile: [...state.discardPile, state.current] }, next, false)
+      const discardPile = [...state.discardPile, state.current]
+      const next = pullNext({ ...state, discardPile, drawPile: state.drawPile })
+      if (!next) return remember(state, { ...state, phase: 'over', discardPile, drawPile: [] })
+      return remember(state, freshTurn({ ...state, discardPile }, next, false))
     }
     case 'next': {
       if (state.phase !== 'scored' && state.phase !== 'discarded') return state
-      if (shouldFinish(state)) return { ...state, phase: 'over' }
+      if (shouldFinish(state)) return remember(state, { ...state, phase: 'over' })
       const next = pullNext(state)
-      if (!next) return { ...state, phase: 'over' }
-      return freshTurn(state, next, state.settings.mode === 'egyeni')
+      if (!next) return remember(state, { ...state, phase: 'over' })
+      return remember(state, freshTurn(state, next, state.settings.mode === 'egyeni'))
     }
     default:
       return state

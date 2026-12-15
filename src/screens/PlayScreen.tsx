@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { beep } from '../audio.ts'
 import { CardFace } from '../components/CardFace.tsx'
 import { TimerRing } from '../components/TimerRing.tsx'
-import { cardPoints, difficultyLabel, formatClock, roundTarget, timerSeconds } from '../logic.ts'
+import { cardForPlay, cardPoints, difficultyLabel, formatClock, roundTarget, timerSeconds } from '../logic.ts'
 import type { Action, GameState, Player } from '../types.ts'
 
 function ActiveTimer({
@@ -82,8 +82,10 @@ export function PlayScreen({
 }) {
   const [confirmQuit, setConfirmQuit] = useState(false)
   const [confirmFinish, setConfirmFinish] = useState(false)
+  const [confirmSkip, setConfirmSkip] = useState(false)
   const [showSongs, setShowSongs] = useState(false)
   const [draft, setDraft] = useState({ cardId: game.current.id, title: '' })
+  const [actionsFor, setActionsFor] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
   const title = draft.cardId === game.current.id ? draft.title : ''
   const seconds = timerSeconds(game.current, game.settings.timer)
@@ -103,6 +105,9 @@ export function PlayScreen({
   }, [now, game.settings, game.startedAt, game.ending, game.phase, dispatch])
 
   const others = game.players.filter((player) => player.id !== currentPlayer?.id)
+  const canUndo = (game.history?.length ?? 0) > 0
+  const actionsUnderCard = game.settings.actionsUnderCard !== false
+  const actionsOpen = !actionsUnderCard && actionsFor === game.current.id
   const status = statusLabel(game, now)
   const doneLabel = game.current.kind === 'perform' ? 'Kész!' : 'Megvan!'
 
@@ -138,7 +143,15 @@ export function PlayScreen({
           )}
           {game.settings.mode === 'gyors' && game.phase === 'live' && <p className="turn-label">Bárki szólhat</p>}
           <div className="card-stack">
-            <CardFace key={game.current.id} card={game.current} />
+            <CardFace key={game.current.id} card={cardForPlay(game.current, game.settings)} />
+            {!actionsUnderCard && (
+              <button
+                className="card-open"
+                type="button"
+                aria-label="Gombok megnyitása"
+                onClick={() => setActionsFor(game.current.id)}
+              />
+            )}
           </div>
           <p className="card-meta">
             {game.current.category} · {difficultyLabel(game.current.difficulty)} · {points} pont
@@ -150,10 +163,36 @@ export function PlayScreen({
             </p>
           )}
           {game.timedOut && game.phase === 'live' && <p className="toast">Lejárt az idő. Aki tudja, szóljon.</p>}
+          {!actionsUnderCard && seconds !== null && (game.phase === 'live' || game.phase === 'steal' || game.phase === 'claim') && (
+            <ActiveTimer
+              key={game.current.id}
+              seconds={seconds}
+              running={game.phase === 'live' && !game.timedOut}
+              onDone={() => dispatch({ type: 'timeout' })}
+            />
+          )}
+          {!actionsUnderCard && <p className="hint">Koppints a kártyára a gombokért.</p>}
         </section>
 
-        <section className="play-actions" aria-live="polite">
-          {seconds !== null && (game.phase === 'live' || game.phase === 'steal' || game.phase === 'claim') && (
+        {!actionsUnderCard && actionsOpen && (
+          <button className="modal-back action-sheet-back" type="button" aria-label="Gombok bezárása" onClick={() => setActionsFor(null)} />
+        )}
+
+        <section
+          className={
+            actionsUnderCard ? 'play-actions' : actionsOpen ? 'play-actions is-overlay' : 'play-actions is-dock-hidden'
+          }
+          aria-live="polite"
+          role={!actionsUnderCard && actionsOpen ? 'dialog' : undefined}
+          aria-modal={!actionsUnderCard && actionsOpen ? true : undefined}
+          aria-label={!actionsUnderCard && actionsOpen ? 'Kártya gombjai' : undefined}
+        >
+          {!actionsUnderCard && (
+            <button className="btn btn-text action-sheet-close" type="button" onClick={() => setActionsFor(null)}>
+              Bezárás
+            </button>
+          )}
+          {actionsUnderCard && seconds !== null && (game.phase === 'live' || game.phase === 'steal' || game.phase === 'claim') && (
             <ActiveTimer
               key={game.current.id}
               seconds={seconds}
@@ -274,6 +313,11 @@ export function PlayScreen({
               <button className="btn btn-primary" type="button" onClick={() => dispatch({ type: 'next' })}>
                 {game.ending ? 'Eredmény' : 'Következő kártya'}
               </button>
+              {canUndo && (
+                <button className="btn btn-ghost" type="button" onClick={() => dispatch({ type: 'undo' })}>
+                  Visszavonás
+                </button>
+              )}
             </div>
           )}
 
@@ -283,27 +327,44 @@ export function PlayScreen({
               <button className="btn btn-primary" type="button" onClick={() => dispatch({ type: 'next' })}>
                 {game.ending ? 'Eredmény' : 'Következő kártya'}
               </button>
+              {canUndo && (
+                <button className="btn btn-ghost" type="button" onClick={() => dispatch({ type: 'undo' })}>
+                  Visszavonás
+                </button>
+              )}
             </div>
           )}
 
-          {game.settings.endType === 'manual' && (
-            <div className="quiet-actions">
-              <button className="btn btn-text" type="button" onClick={() => setConfirmFinish(true)}>
-                Befejezés
-              </button>
+          {(game.settings.endType === 'manual' ||
+            game.phase === 'live' ||
+            game.phase === 'steal' ||
+            (canUndo && game.phase !== 'scored' && game.phase !== 'discarded')) && (
+            <div className="side-actions">
+              {canUndo && game.phase !== 'scored' && game.phase !== 'discarded' && (
+                <button className="btn btn-ghost" type="button" onClick={() => dispatch({ type: 'undo' })}>
+                  Visszavonás
+                </button>
+              )}
+              {(game.phase === 'live' || game.phase === 'steal') && (
+                <button className="btn btn-ghost" type="button" onClick={() => setConfirmSkip(true)}>
+                  Kártya félretétele
+                </button>
+              )}
+              {game.settings.endType === 'manual' && (
+                <button className="btn btn-ghost" type="button" onClick={() => setConfirmFinish(true)}>
+                  Befejezés
+                </button>
+              )}
             </div>
           )}
 
-          {(game.phase === 'live' || game.phase === 'steal') && (
+          {(game.phase === 'live' || game.phase === 'steal') && (game.settings.askSong || game.settings.showBanButton) && (
             <div className="quiet-actions">
               {game.settings.askSong && (
                 <button className="btn btn-text" type="button" onClick={() => setShowSongs(true)}>
                   Elhangzott dalok ({game.usedSongs.length})
                 </button>
               )}
-              <button className="btn btn-text" type="button" onClick={() => dispatch({ type: 'skip' })}>
-                Kártya félretétele
-              </button>
               {game.settings.showBanButton && (
                 <button className="btn btn-text" type="button" onClick={onBan}>
                   Többé ne jöjjön elő
@@ -313,6 +374,30 @@ export function PlayScreen({
           )}
         </section>
       </div>
+
+      {confirmSkip && (
+        <div className="modal-back" role="presentation" onClick={() => setConfirmSkip(false)}>
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby="skip-title" onClick={(event) => event.stopPropagation()}>
+            <h2 id="skip-title">Félreteszed ezt a kártyát?</h2>
+            <p>Nem jár rá pont, és jön a következő.</p>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" type="button" onClick={() => setConfirmSkip(false)}>
+                Mégse
+              </button>
+              <button
+                className="btn btn-primary"
+                type="button"
+                onClick={() => {
+                  setConfirmSkip(false)
+                  dispatch({ type: 'skip' })
+                }}
+              >
+                Félreteszem
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {confirmFinish && (
         <div className="modal-back" role="presentation" onClick={() => setConfirmFinish(false)}>

@@ -3,7 +3,7 @@ export const categoryHelp: Record<string, string> = {
   eloado: 'Egy előadó vagy zenekar neve. Mondj tőle egy dalt. Elég egy felismerhető részlet, a teljes számot nem kell végigénekelni.',
   elobetu: 'A betű az előadó vagy a zenekar nevének az eleje. Mondj tőle egy dalt. Az Á nem ugyanaz, mint az A.',
   hangulat: 'A kártya egy hangulatot, témát vagy helyzetet ír le. Olyan dalt keress, ami illik rá. Ha vita van, a társaság dönt.',
-  szerelem: 'Szerelmi dal: vallomás, hiány, féltékenység vagy titok. A mondat megmondja, milyet. Ha éneklést kér, énekelni kell.',
+  szerelem: 'Szerelmi dal: vallomás, hiány, féltékenység vagy titok. A mondat megmondja, milyet. Ha a kártya éneklést kér, énekelni kell, kivéve ha a beállításban elég a dal címe.',
   buli: 'Közös ének, tánc vagy karaoke. Olyan dalt válassz, amit a társaság felismer, és ha a kártya kéri, együtt is el lehet kezdeni.',
   korszak: 'Évtized vagy műfaj. A dalnak abból a korból vagy abból a stílusból kell származnia, amit a kártya kiír.',
   utazas: 'Város, ország, út vagy folyó. A kártya megmondja, mi szerepeljen a dalban.',

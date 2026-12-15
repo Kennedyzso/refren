@@ -152,22 +152,15 @@ input:focus-visible {
   margin-bottom: 0.9rem;
 }
 
-.card-stack::before,
-.card-stack::after {
-  content: "";
+.card-open {
   position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  padding: 0;
   border-radius: 28px;
-  z-index: 0;
-}
-
-.card-stack::before {
-  inset: 14px -8px -12px 12px;
-  background: #e4e4e1;
-}
-
-.card-stack::after {
-  inset: 7px -3px -6px 6px;
-  background: #f7f7f5;
+  background: transparent;
+  cursor: pointer;
 }
 
 .card-face {
@@ -572,6 +565,26 @@ input:focus-visible {
   padding-bottom: calc(0.3rem + env(safe-area-inset-bottom));
 }
 
+.play-actions.is-dock-hidden { display: none; }
+
+.action-sheet-close { justify-self: end; }
+
+.play-actions.is-overlay {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(100%, 480px);
+  max-height: min(78dvh, 640px);
+  overflow: auto;
+  margin: 0;
+  background: white;
+  border-radius: 24px 24px 0 0;
+  padding: 0.85rem 1rem calc(0.9rem + env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 40px rgba(23, 53, 40, 0.18);
+}
+
 .timer-row { justify-content: center; flex-wrap: wrap; }
 
 .timer-ring {
@@ -605,6 +618,20 @@ input:focus-visible {
 
 .quiet-actions { justify-content: center; }
 
+.side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.side-actions .btn {
+  flex: 1 1 9.5rem;
+  white-space: normal;
+  line-height: 1.2;
+  padding-inline: 0.75rem;
+}
+
 .modal-back {
   position: fixed;
   inset: 0;
@@ -612,7 +639,14 @@ input:focus-visible {
   display: grid;
   place-items: end center;
   padding: 1rem;
+  z-index: 8;
+}
+
+.modal-back.action-sheet-back {
   z-index: 5;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
 }
 
 .modal {
@@ -671,6 +705,16 @@ input:focus-visible {
   }
 
   .card-face { height: min(70dvh, 560px); }
+  .play-screen .card-stack {
+    width: min(100%, 420px);
+    aspect-ratio: 5 / 7;
+    max-height: min(70dvh, 560px);
+  }
+  .play-screen .card-face {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+  }
 
   .play-layout {
     display: grid;
@@ -688,6 +732,14 @@ input:focus-visible {
 
   .play-actions {
     align-content: center;
+  }
+
+  .play-actions.is-overlay {
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    border-radius: 24px;
+    max-height: min(80dvh, 720px);
   }
 
   .modal-back { place-items: center; }
@@ -715,24 +767,38 @@ input:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     flex: 1 1 auto;
     min-height: 0;
+    overflow: hidden;
   }
 
   .card-column > :not(.card-stack) { flex-shrink: 0; }
 
   .play-screen .card-stack {
-    display: flex;
-    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    flex: 1 1 0;
+    align-self: center;
     min-height: 0;
     width: min(100%, 420px);
+    max-height: 100%;
+    aspect-ratio: auto;
     margin-bottom: 0.35rem;
   }
 
   .play-screen .card-face {
-    flex: 1 1 auto;
+    width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: 100%;
     min-height: 0;
+    aspect-ratio: 5 / 7;
+  }
+
+  .play-actions {
+    position: relative;
+    z-index: 2;
   }
 
   .timer-row {

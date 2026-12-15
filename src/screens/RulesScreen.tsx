@@ -32,7 +32,10 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
           <li>Szókeresőnél a ragozott alak is jó.</li>
           <li>Ugyanaz a dal egy partiban csak egyszer ér pontot. A címét érdemes feljegyezni.</li>
           <li>A színpados kártyánál nem elég kimondani a címet: a feladatot meg is kell csinálni.</li>
-          <li>Az éneklős feladatok a beállításokban kihagyhatók. Ilyenkor az „Énekelj…” és a dúdolós kártyák nem kerülnek elő.</li>
+          <li>
+            Az éneklős feladatok a beállításokban kérhetők énekléssel, kimondva, vagy kihagyva. Kimondva elég a dal
+            címe. A színpados mutatványnál a feladatot ilyenkor is meg kell csinálni.
+          </li>
         </ul>
         <h2>Pontok és vége</h2>
         <p>

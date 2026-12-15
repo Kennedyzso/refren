@@ -30,9 +30,11 @@ export default function App() {
         askSong: saved.settings.askSong,
         scoring: saved.settings.scoring,
         hideSinging: saved.settings.hideSinging,
+        singing: saved.settings.singing,
         showBanButton: saved.settings.showBanButton,
         showBanned: saved.settings.showBanned,
         allowSteal: saved.settings.allowSteal,
+        actionsUnderCard: saved.settings.actionsUnderCard,
       },
     }
     return withSingingSetting(withBannedSetting(patched, saved.settings.showBanned, initialBanned), saved.settings.hideSinging)
@@ -74,7 +76,9 @@ export default function App() {
           askSong: next.askSong,
           showBanButton: next.showBanButton,
           hideSinging: next.hideSinging,
+          singing: next.singing,
           allowSteal: next.allowSteal,
+          actionsUnderCard: next.actionsUnderCard,
         },
         phase: current.phase === 'steal' && !next.allowSteal ? 'live' : current.phase,
       }
@@ -197,6 +201,14 @@ export default function App() {
             setGame(null)
             setScreen('home')
           }}
+          onUndo={
+            (game.history?.length ?? 0) > 0
+              ? () => {
+                  setGame((current) => (current ? reduceGame(current, { type: 'undo' }) : current))
+                  setScreen('play')
+                }
+              : undefined
+          }
         />
       )}
     </>

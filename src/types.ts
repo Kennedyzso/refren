@@ -5,6 +5,7 @@ export type GameMode = 'egyeni' | 'gyors'
 export type EndType = 'rounds' | 'minutes' | 'deck' | 'manual'
 export type TimerMode = 'porgos' | 'normal' | 'laza' | 'off'
 export type ScoringMode = 'weighted' | 'flat'
+export type SingingMode = 'sing' | 'name' | 'off'
 export type Phase = 'live' | 'steal' | 'claim' | 'scored' | 'discarded' | 'over'
 
 export type Card = {
@@ -41,9 +42,11 @@ export type Settings = {
   askSong: boolean
   scoring: ScoringMode
   hideSinging: boolean
+  singing: SingingMode
   showBanButton: boolean
   showBanned: boolean
   allowSteal: boolean
+  actionsUnderCard: boolean
 }
 
 export type Player = {
@@ -84,6 +87,7 @@ export type GameState = {
   songClash: boolean
   ending: boolean
   timedOut: boolean
+  history: GameState[]
 }
 
 export type Action =
@@ -98,4 +102,5 @@ export type Action =
   | { type: 'ban' }
   | { type: 'flag-ending' }
   | { type: 'finish' }
+  | { type: 'undo' }
   | { type: 'dismiss-notice' }

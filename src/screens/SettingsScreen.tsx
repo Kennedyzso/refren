@@ -26,16 +26,55 @@ export function SettingsScreen({
       <section className="panel">
         <button
           type="button"
-          className={settings.hideSinging ? 'setting-row' : 'setting-row is-on'}
-          aria-pressed={!settings.hideSinging}
-          onClick={() => onChange({ ...settings, hideSinging: !settings.hideSinging })}
+          className={settings.actionsUnderCard ? 'setting-row is-on' : 'setting-row'}
+          aria-pressed={settings.actionsUnderCard}
+          onClick={() => onChange({ ...settings, actionsUnderCard: !settings.actionsUnderCard })}
         >
           <span>
-            <strong>Éneklős feladatok</strong>
-            <small>Az „Énekelj…” és a dúdolós kártyák. Kikapcsolva kimaradnak, a sima „mondj egy dalt” feladatok bent maradnak.</small>
+            <strong>Gombok a kártya alatt</strong>
+            <small>
+              Bekapcsolva a válaszgombok a lap alatt maradnak. Kikapcsolva a lap olvashatóbb, a gombok a kártyára
+              koppintva nyílnak meg.
+            </small>
           </span>
-          <i>{settings.hideSinging ? 'Ki' : 'Be'}</i>
+          <i>{settings.actionsUnderCard ? 'Be' : 'Ki'}</i>
         </button>
+      </section>
+      <section className="panel">
+        <strong>Éneklős feladatok</strong>
+        <div className="segmented" role="group" aria-label="Éneklős feladatok">
+          <button
+            type="button"
+            className={settings.singing === 'sing' ? 'is-on' : ''}
+            aria-pressed={settings.singing === 'sing'}
+            onClick={() => onChange({ ...settings, singing: 'sing', hideSinging: false })}
+          >
+            Énekelni kell
+          </button>
+          <button
+            type="button"
+            className={settings.singing === 'name' ? 'is-on' : ''}
+            aria-pressed={settings.singing === 'name'}
+            onClick={() => onChange({ ...settings, singing: 'name', hideSinging: false })}
+          >
+            Elég kimondani
+          </button>
+          <button
+            type="button"
+            className={settings.singing === 'off' ? 'is-on' : ''}
+            aria-pressed={settings.singing === 'off'}
+            onClick={() => onChange({ ...settings, singing: 'off', hideSinging: true })}
+          >
+            Kimaradnak
+          </button>
+        </div>
+        <p className="hint">
+          {settings.singing === 'name'
+            ? 'Elég megnevezni a dalt, énekelni nem kell. A színpados mutatvány ettől még feladat.'
+            : settings.singing === 'off'
+              ? 'Az „Énekelj…” és a dúdolós kártyák kimaradnak. A sima „mondj egy dalt” feladatok bent maradnak.'
+              : 'A kártya szerint kell énekelni vagy dúdolni.'}
+        </p>
       </section>
       <section className="panel">
         <button

@@ -116,30 +116,34 @@ export function SetupScreen({
             onClick={() => onChange({ ...settings, mode: 'gyors' satisfies GameMode })}
           />
         </div>
-        <h2 className="setup-subhead">Rablás</h2>
-        <div className="segmented">
-          <button
-            type="button"
-            className={settings.allowSteal ? 'is-on' : ''}
-            aria-pressed={settings.allowSteal}
-            onClick={() => onChange({ ...settings, allowSteal: true })}
-          >
-            Lehet
-          </button>
-          <button
-            type="button"
-            className={settings.allowSteal ? '' : 'is-on'}
-            aria-pressed={!settings.allowSteal}
-            onClick={() => onChange({ ...settings, allowSteal: false })}
-          >
-            Nem lehet
-          </button>
-        </div>
-        <p className="hint">
-          {settings.allowSteal
-            ? 'Egyéni módban, ha valaki nem tudja, a többiek elvihetik a pontot.'
-            : 'Ha valaki nem tudja, a kártya pont nélkül megy tovább.'}
-        </p>
+        {settings.mode === 'egyeni' && (
+          <>
+            <h2 className="setup-subhead">Rablás</h2>
+            <div className="segmented">
+              <button
+                type="button"
+                className={settings.allowSteal ? 'is-on' : ''}
+                aria-pressed={settings.allowSteal}
+                onClick={() => onChange({ ...settings, allowSteal: true })}
+              >
+                Lehet
+              </button>
+              <button
+                type="button"
+                className={settings.allowSteal ? '' : 'is-on'}
+                aria-pressed={!settings.allowSteal}
+                onClick={() => onChange({ ...settings, allowSteal: false })}
+              >
+                Nem lehet
+              </button>
+            </div>
+            <p className="hint">
+              {settings.allowSteal
+                ? 'Ha valaki nem tudja, a többiek elvihetik a pontot.'
+                : 'Ha valaki nem tudja, a kártya pont nélkül megy tovább.'}
+            </p>
+          </>
+        )}
       </section>
 
       <section className="panel">

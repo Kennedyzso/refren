@@ -1,6 +1,6 @@
 import { categories } from './deck.ts'
 import { defaultSettings } from './logic.ts'
-import type { Difficulty, EndType, GameMode, GameState, ScoringMode, Settings, TimerMode } from './types.ts'
+import type { Difficulty, EndType, GameMode, GameState, ScoringMode, Settings, SingingMode, TimerMode } from './types.ts'
 
 const SETTINGS_KEY = 'refren-settings-v1'
 const GAME_KEY = 'refren-game-v1'
@@ -11,6 +11,7 @@ const MODES: GameMode[] = ['egyeni', 'gyors']
 const ENDS: EndType[] = ['rounds', 'minutes', 'deck', 'manual']
 const TIMERS: TimerMode[] = ['porgos', 'normal', 'laza', 'off']
 const SCORING: ScoringMode[] = ['weighted', 'flat']
+const SINGING: SingingMode[] = ['sing', 'name', 'off']
 const DIFFS: Difficulty[] = ['konnyu', 'kozepes', 'nehez']
 
 function isStringArray(value: unknown): value is string[] {
@@ -27,6 +28,11 @@ export function sanitizeSettings(value: Partial<Settings> | undefined): Settings
   const difficulties = Array.isArray(value.difficulties)
     ? value.difficulties.filter((item): item is Difficulty => DIFFS.includes(item as Difficulty))
     : base.difficulties
+  const singing = SINGING.includes(value.singing as SingingMode)
+    ? (value.singing as SingingMode)
+    : value.hideSinging === true
+      ? 'off'
+      : base.singing
   return {
     mode: MODES.includes(value.mode as GameMode) ? (value.mode as GameMode) : base.mode,
     endType: ENDS.includes(value.endType as EndType) ? (value.endType as EndType) : base.endType,
@@ -38,10 +44,12 @@ export function sanitizeSettings(value: Partial<Settings> | undefined): Settings
     sound: typeof value.sound === 'boolean' ? value.sound : base.sound,
     askSong: typeof value.askSong === 'boolean' ? value.askSong : base.askSong,
     scoring: SCORING.includes(value.scoring as ScoringMode) ? (value.scoring as ScoringMode) : base.scoring,
-    hideSinging: typeof value.hideSinging === 'boolean' ? value.hideSinging : base.hideSinging,
+    hideSinging: singing === 'off',
+    singing,
     showBanButton: typeof value.showBanButton === 'boolean' ? value.showBanButton : base.showBanButton,
     showBanned: typeof value.showBanned === 'boolean' ? value.showBanned : base.showBanned,
     allowSteal: typeof value.allowSteal === 'boolean' ? value.allowSteal : base.allowSteal,
+    actionsUnderCard: typeof value.actionsUnderCard === 'boolean' ? value.actionsUnderCard : base.actionsUnderCard,
   }
 }
 
@@ -88,7 +96,10 @@ export function loadGame(): GameState | null {
       return null
     }
     if (!parsed.game.current || !Array.isArray(parsed.game.players)) return null
-    return parsed.game
+    const history = Array.isArray(parsed.game.history)
+      ? parsed.game.history.filter((entry) => entry && entry.current && Array.isArray(entry.players)).slice(-5)
+      : []
+    return { ...parsed.game, history }
   } catch {
     return null
   }

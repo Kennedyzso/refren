@@ -6,10 +6,12 @@ export function ResultsScreen({
   game,
   onAgain,
   onHome,
+  onUndo,
 }: {
   game: GameState
   onAgain: () => void
   onHome: () => void
+  onUndo?: () => void
 }) {
   const ranking = rankedPlayers(game.players)
   const winners = ranking.filter((player) => player.place === 1)
@@ -82,6 +84,11 @@ export function ResultsScreen({
         )}
       </section>
       <div className="home-actions">
+        {onUndo && (
+          <button className="btn btn-ghost" type="button" onClick={onUndo}>
+            Utolsó lépés visszavonása
+          </button>
+        )}
         <button className="btn btn-primary" type="button" onClick={onAgain}>
           Visszavágó
         </button>
