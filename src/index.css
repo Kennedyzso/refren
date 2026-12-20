@@ -749,8 +749,8 @@ input:focus-visible {
 
 @media (max-width: 879px) {
   .play-screen {
-    height: 100dvh;
-    overflow: auto;
+    height: 100svh;
+    overflow: hidden;
   }
 
   .play-layout {
@@ -776,8 +776,8 @@ input:focus-visible {
   .card-column > :not(.card-stack) { flex-shrink: 0; }
 
   .play-screen .card-stack {
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
     flex: 1 1 0;
     align-self: stretch;
     min-height: 0;
@@ -788,12 +788,23 @@ input:focus-visible {
   }
 
   .play-screen .card-face {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
     width: 100%;
     height: auto;
     max-width: 100%;
     max-height: 100%;
     min-height: 0;
-    aspect-ratio: 5 / 7;
+    aspect-ratio: auto;
+  }
+
+  .play-screen .card-copy {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    justify-content: center;
+    gap: 0.85rem;
   }
 
   .play-actions {
@@ -808,7 +819,8 @@ input:focus-visible {
 
   .play-screen.is-actions-docked {
     height: auto;
-    min-height: 100dvh;
+    min-height: 100svh;
+    overflow: auto;
   }
 
   .play-screen.is-actions-docked .play-layout {
