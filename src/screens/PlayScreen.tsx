@@ -112,7 +112,7 @@ export function PlayScreen({
   const doneLabel = game.current.kind === 'perform' ? 'Kész!' : 'Megvan!'
 
   return (
-    <main className="screen play-screen">
+    <main className={actionsUnderCard ? 'screen play-screen is-actions-docked' : 'screen play-screen'}>
       <header className="play-top">
         <button className="btn btn-ghost btn-small" type="button" onClick={() => setConfirmQuit(true)}>
           Kilépés

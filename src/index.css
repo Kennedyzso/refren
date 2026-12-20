@@ -779,16 +779,16 @@ input:focus-visible {
     display: grid;
     place-items: center;
     flex: 1 1 0;
-    align-self: center;
+    align-self: stretch;
     min-height: 0;
-    width: min(100%, 420px);
+    width: 100%;
     max-height: 100%;
     aspect-ratio: auto;
     margin-bottom: 0.35rem;
   }
 
   .play-screen .card-face {
-    width: auto;
+    width: 100%;
     height: auto;
     max-width: 100%;
     max-height: 100%;
@@ -804,6 +804,45 @@ input:focus-visible {
   .timer-row {
     position: relative;
     z-index: 1;
+  }
+
+  .play-screen.is-actions-docked {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .play-screen.is-actions-docked .play-layout {
+    flex: none;
+  }
+
+  .play-screen.is-actions-docked .card-column {
+    overflow: visible;
+    flex: none;
+    justify-content: flex-start;
+  }
+
+  .play-screen.is-actions-docked .card-stack {
+    display: flex;
+    justify-content: center;
+    flex: none;
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+
+  .play-screen.is-actions-docked .card-face {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    min-height: 11rem;
+    aspect-ratio: 7 / 5;
+  }
+
+  .play-screen.is-actions-docked .card-copy {
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem;
   }
 }
 

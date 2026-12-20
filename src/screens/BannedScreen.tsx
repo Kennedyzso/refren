@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { cards } from '../deck.ts'
+import { downloadBannedCards } from '../exportBanned.ts'
 import { cardPoints } from '../logic.ts'
 import type { Card, Difficulty, Settings } from '../types.ts'
 
@@ -31,6 +33,7 @@ export function BannedScreen({
   onBack: () => void
 }) {
   const items = bannedCards(bannedIds)
+  const [exported, setExported] = useState(false)
 
   return (
     <main className="screen rules-screen">
@@ -45,6 +48,23 @@ export function BannedScreen({
           <p>Még nincs kiszűrt kártya. Amit játék közben kiveszel, itt jelenik meg.</p>
         </section>
       ) : (
+        <>
+        <section className="panel settings-stack">
+          <button
+            className="btn btn-primary"
+            type="button"
+            onClick={() => {
+              downloadBannedCards(bannedIds)
+              setExported(true)
+            }}
+          >
+            {exported ? 'Fájl letöltve' : 'Exportálás fájlba'}
+          </button>
+          <p className="hint">
+            A fájl a kiszűrt kártyák azonosítóját és szövegét tartalmazza, hogy később ki lehessen venni őket a
+            pakliból.
+          </p>
+        </section>
         <ul className="banned-list">
           {items.map((item) =>
             'missing' in item ? (
@@ -73,6 +93,7 @@ export function BannedScreen({
             ),
           )}
         </ul>
+        </>
       )}
     </main>
   )

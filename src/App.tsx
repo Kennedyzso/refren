@@ -147,6 +147,7 @@ export default function App() {
         <SettingsScreen
           settings={settings}
           bannedCount={bannedIds.length}
+          bannedIds={bannedIds}
           onChange={changeSettings}
           onClearBanned={clearBanned}
           onShowBanned={() => setScreen('banned')}

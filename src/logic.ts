@@ -81,7 +81,8 @@ export function filterCards(settings: Settings, bannedIds: readonly string[] = [
       selectedCategories.has(card.categoryId) &&
       selectedDifficulties.has(card.difficulty) &&
       !hidden.has(card.id) &&
-      !(settings.hideSinging && requiresSinging(card)),
+      !(settings.hideSinging && requiresSinging(card)) &&
+      !(settings.mode === 'gyors' && card.needsTurnOrder),
   )
 }
 

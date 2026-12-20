@@ -23,7 +23,8 @@ export function RulesScreen({ onBack }: { onBack: () => void }) {
         <h2>Gyorsasági verseny</h2>
         <p>
           A kártya közös. Mindenki egyszerre gondolkodik, és az kapja a pontot, aki először helyes választ mond. Ha vita van,
-          a társaság szavaz.
+          a társaság szavaz. A sorra épülő kártyák kimaradnak: ahol az előző vagy a következő játékosnak kellene
+          válaszolnia, vagy egy társat kellene választani.
         </p>
         <h2>Mi számít jónak?</h2>
         <ul>

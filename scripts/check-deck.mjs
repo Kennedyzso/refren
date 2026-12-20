@@ -35,6 +35,7 @@ for (const card of data.cards) {
   if (!kinds.has(card.kind)) errors.push(`Rossz típus: ${card.id}`)
   if (!layouts.has(card.layout)) errors.push(`Rossz elrendezés: ${card.id}`)
   if (!card.headline?.trim() || !card.kicker?.trim()) errors.push(`Üres szöveg: ${card.id}`)
+  if (typeof card.needsTurnOrder !== 'boolean') errors.push(`Hiányzó needsTurnOrder: ${card.id}`)
   if (card.points < 1 || card.points > 3) errors.push(`Rossz pont: ${card.id}`)
 }
 

@@ -21,6 +21,7 @@ export type Card = {
   headline: string
   prompt: string
   hint: string
+  needsTurnOrder: boolean
 }
 
 export type CategoryInfo = {

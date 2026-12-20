@@ -143,6 +143,8 @@ PERFORM_IDS = {
 
 HARD_KORSZAK = {270, 277, 279, 280, 282}
 
+TURN_ORDER_IDS = {"184", "185", "186", "193", "194", "195", "197"}
+
 JSON_CATEGORY = {
     "szoasszociacio": "szo",
     "eloadok_zenekarok": "eloado",
@@ -268,6 +270,7 @@ def make_card(
     headline: str,
     prompt: str,
     hint: str | None = None,
+    needs_turn_order: bool = False,
 ) -> dict:
     return {
         "id": card_id,
@@ -282,6 +285,7 @@ def make_card(
         "headline": headline,
         "prompt": prompt,
         "hint": hint or hint_for(kind, layout),
+        "needsTurnOrder": needs_turn_order,
     }
 
 
@@ -415,6 +419,7 @@ def main() -> None:
                 kicker=LABELS[category_id].upper(),
                 headline=item["prompt"],
                 prompt=item["prompt"],
+                needs_turn_order=spec_id in TURN_ORDER_IDS,
             )
         )
 

@@ -1,8 +1,11 @@
+import { useState } from 'react'
+import { downloadBannedCards } from '../exportBanned.ts'
 import type { Settings } from '../types.ts'
 
 export function SettingsScreen({
   settings,
   bannedCount,
+  bannedIds,
   onChange,
   onClearBanned,
   onShowBanned,
@@ -10,11 +13,13 @@ export function SettingsScreen({
 }: {
   settings: Settings
   bannedCount: number
+  bannedIds: readonly string[]
   onChange: (settings: Settings) => void
   onClearBanned: () => void
   onShowBanned: () => void
   onBack: () => void
 }) {
+  const [exported, setExported] = useState(false)
   return (
     <main className="screen rules-screen">
       <header className="topbar">
@@ -123,6 +128,17 @@ export function SettingsScreen({
         </button>
         <button className="btn btn-ghost" type="button" onClick={onShowBanned}>
           Kiszűrt kártyák megtekintése
+        </button>
+        <button
+          className="btn btn-ghost"
+          type="button"
+          disabled={bannedCount === 0}
+          onClick={() => {
+            downloadBannedCards(bannedIds)
+            setExported(true)
+          }}
+        >
+          {exported ? 'Fájl letöltve' : 'Kiszűrt kártyák exportálása'}
         </button>
         <button className="btn btn-ghost" type="button" onClick={onClearBanned} disabled={bannedCount === 0}>
           Jelölések törlése
